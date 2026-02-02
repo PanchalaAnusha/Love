@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffd1dc, #ffe6f0);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .card {
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 20px;
+            text-align: center;
+            width: 350px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            position: relative;
+        }
+
+        .emoji {
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .buttons {
+            position: relative;
+            height: 60px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border-radius: 25px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #yes {
+            background: #ff4d6d;
+            color: white;
+        }
+
+        #no {
+            background: #ddd;
+            position: absolute;
+            right: 0;
+        }
+
+        .result {
+            display: none;
+        }
+
+        .result img {
+            width: 100%;
+            border-radius: 15px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card" id="card">
+    <div class="emoji">🐱💗</div>
+    <h2>Nanna... Will you be my Valentine?</h2>
+
+    <div class="buttons">
+        <button id="yes">Yes</button>
+        <button id="no">No</button>
+    </div>
+
+    <div class="result" id="result">
+        <h3>Naak telsee...</h3>
+        <h3>Nenante neek isttamani😁</h3>
+        <h2>Lubbb Youu nannaluu...😚😚</h2>
+        <!-- Add your own image -->
+        <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" height="300" width="300px">
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const card = document.getElementById("card");
+    const result = document.getElementById("result");
+
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * 200 - 100;
+        const y = Math.random() * 100 - 50;
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+        card.innerHTML = result.innerHTML;
+        card.style.padding = "30px";
+    });
+</script>
+
+</body>
+</html> 
